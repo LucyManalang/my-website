@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import React from 'react';
 
@@ -33,13 +32,6 @@ const Boggle = () => {
             href="https://mac-comp127.github.io/kilt-graphics/edu/macalester/graphics/package-summary.html"
             target="_blank"
           >
-            <Image
-              className="inline pb-[5px]"
-              src="/res/MacalesterLogo.png"
-              alt=""
-              width={20}
-              height={20}
-            />
             Macalester Kilt Graphics
           </Link>
           .

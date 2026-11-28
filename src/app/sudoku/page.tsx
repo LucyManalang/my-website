@@ -2,7 +2,6 @@
 
 import { PiGithubLogoLight } from 'react-icons/pi';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import React from 'react';
 
@@ -52,13 +51,6 @@ const Page = () => {
                 href="https://en.wikipedia.org/wiki/Exact_cover"
                 target="_blank"
               >
-                <Image
-                  className="inline pb-[5px]"
-                  src="/res/WikipediaLogo.png"
-                  alt=""
-                  width={20}
-                  height={20}
-                />
                 Exact Cover
               </Link>{' '}
               problem. I then used{' '}
@@ -67,13 +59,6 @@ const Page = () => {
                 href="https://en.wikipedia.org/wiki/Knuth%27s_Algorithm_X"
                 target="_blank"
               >
-                <Image
-                  className="inline pb-[5px]"
-                  src="/res/WikipediaLogo.png"
-                  alt=""
-                  width={20}
-                  height={20}
-                />
                 Knuth{"'"}s Algorithm X{' '}
               </Link>
               as my implementation. While this is method still takes exponential

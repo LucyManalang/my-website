@@ -15,19 +15,45 @@ const PersonalTrainer = () => {
         <h1>Personal Trainer</h1>
         <h2>Overview:</h2>
         <p>
-          This project is a personal trainer application to help users plan
-          workouts, track progress, and manage routines. It includes features
-          for logging exercises, tracking sets/reps, and viewing progress over
-          time.
+          A full-stack personal training app I built on my own in early 2026
+          during my fellowship with Anote AI. Most training plans are static.
+          This one reads my real training and recovery data from Strava and
+          WHOOP and adapts my week around it. I used it for my own training
+          while I was building it.
+        </p>
+
+        <h2>How it works:</h2>
+        <p>
+          The AI coach works in two steps. First, it analyzes recent workouts,
+          heart-rate variability, sleep, recovery, and training load the way a
+          coach would. Then it uses that analysis to write the next workouts.
+          A daily readiness check-in lets it adjust the plan to how I actually
+          feel that day.
         </p>
 
         <h2>Features:</h2>
+        <ul className="list-disc pl-4">
+          <li>
+            <p>Strava and WHOOP integrations that sync workouts and recovery data</p>
+          </li>
+          <li>
+            <p>Adaptive weekly schedules with detailed, specific workouts</p>
+          </li>
+          <li>
+            <p>Daily readiness check-ins that adjust the day{"'"}s plan</p>
+          </li>
+          <li>
+            <p>Edit the plan by chatting with the coach</p>
+          </li>
+          <li>
+            <p>Goal tracking, phone-friendly layout, and dark mode</p>
+          </li>
+        </ul>
+
+        <h2>Built with:</h2>
         <p>
-          <ul className="list-disc pl-4">
-            <li>Workout builder with customizable exercises and sets</li>
-            <li>Progress tracking and history</li>
-            <li>Simple UI for quick logging</li>
-          </ul>
+          Python, FastAPI, and SQL on the backend; React, Vite, and Tailwind
+          CSS on the frontend; the OpenAI API for the coach.
         </p>
 
         <div className="pt-5 w-min text-text text-4xl">
@@ -35,6 +61,7 @@ const PersonalTrainer = () => {
             className="hover:text-secondary"
             href="https://github.com/LucyManalang/Personal-Trainer"
             target="_blank"
+            aria-label="Personal Trainer on GitHub"
           >
             <PiGithubLogoLight />
           </Link>
