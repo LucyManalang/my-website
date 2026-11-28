@@ -1,0 +1,206 @@
+{
+  "name": "Lucy Manalang",
+  "links": {
+    "github": "https://github.com/LucyManalang",
+    "linkedin": "https://www.linkedin.com/in/lucy-manalang-5905582b4/",
+    "website": ""
+  },
+  "education": [
+    {
+      "school": "Macalester College",
+      "degree": "Bachelor of Arts in Computer Science, Minor in Studio Art",
+      "location": "St. Paul, MN",
+      "start": "Sep 2023",
+      "end": "May 2027",
+      "gpa": "3.84",
+      "honors": [
+        "Lealtad Merit Scholarship ($20K merit scholarship)",
+        "Dean's List (Fall 2023, Fall 2024, Spring 2025, Fall 2025, Spring 2026)"
+      ]
+    },
+    {
+      "school": "Cornell University (online)",
+      "degree": "Certificate in Machine Learning Foundations",
+      "location": "",
+      "start": "May 2025",
+      "end": "Aug 2025",
+      "gpa": "",
+      "honors": []
+    }
+  ],
+  "experience": [
+    {
+      "org": "Tied Together Marketing",
+      "title": "AI/Automation Consultant (Contract)",
+      "location": "Remote",
+      "start": "Jul 2026",
+      "end": "present",
+      "bullets": [
+        "Built a Google Apps Script dashboard, used company-wide, that automates event-registration workflows previously managed by hand across planning spreadsheets of up to 50 tabs",
+        "Developed auto-setup that infers a schema from any registration export (header detection, field mapping, type inference) and scaffolds formula-driven tabs, eliminating manual copying of data between sheets",
+        "Led discovery on the company's data architecture by interviewing staff, mapping how spreadsheets and data flows connect, and recommending tooling to replace manual processes"
+      ]
+    },
+    {
+      "org": "Macalester College Sustainability Office",
+      "title": "Sustainability Office Student Staff",
+      "location": "St. Paul, MN",
+      "start": "Feb 2026",
+      "end": "present",
+      "bullets": [
+        "Repaired 100+ bicycles for the campus bike rental program and built bikes donated to students who need transportation",
+        "Edited a waste-sorting training video to be used in onboarding ~600 students per year"
+      ]
+    },
+    {
+      "org": "Break Through Tech AI Program (Cornell Tech) and Anote AI",
+      "title": "AI/ML Fellow",
+      "location": "Remote",
+      "start": "May 2025",
+      "end": "Mar 2026",
+      "bullets": [
+        "Selected from 2,000+ applicants for a 9-month machine learning fellowship run by Break Through Tech at Cornell Tech",
+        "Partnered with a startup engineering team and fellow students on an industry project, and delivered most of the team's final presentation to the company"
+      ]
+    },
+    {
+      "org": "Macalester College Math, Statistics & Computer Science Department",
+      "title": "Head Teaching Assistant, Data Structures",
+      "location": "St. Paul, MN",
+      "start": "Jan 2024",
+      "end": "present",
+      "bullets": [
+        "Lead a team of 4 TAs for Data Structures (Java) across 7 semesters, running TA meetings, onboarding, scheduling, and grading rubrics",
+        "Built and improved the course's autograder and grading rubric, making feedback faster and more consistent for 20-40 students per semester",
+        "Review student projects through GitHub pull requests, giving code-quality feedback on large Java homework projects"
+      ]
+    },
+    {
+      "org": "University of Minnesota IV/LAB & Macalester College",
+      "title": "Research Assistant",
+      "location": "St. Paul, MN",
+      "start": "May 2025",
+      "end": "Aug 2025",
+      "bullets": [
+        "Developed features for an NSF-funded extended-reality drawing application in Unity/C# on Meta Quest 3, as one of two research assistants",
+        "Implemented observation-based projection that transfers a user's 3D drawing onto a 2D plane according to their viewing angle"
+      ]
+    },
+    {
+      "org": "Macalester College Residential Life",
+      "title": "Resident Assistant",
+      "location": "St. Paul, MN",
+      "start": "Aug 2024",
+      "end": "May 2025",
+      "bullets": [
+        "Mentored and advised 40+ first-year students through their transition to college",
+        "Advocated for and got privacy covers installed on dorm bathroom stall gaps, improving resident comfort"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "trainer",
+      "name": "AI-Powered Personal Trainer",
+      "tech": [
+        "Python",
+        "FastAPI",
+        "React",
+        "Vite",
+        "TailwindCSS",
+        "OpenAI API",
+        "Strava API",
+        "WHOOP API",
+        "SQL"
+      ],
+      "link": "https://github.com/LucyManalang/Personal-Trainer",
+      "start": "Jan 2026",
+      "end": "Mar 2026",
+      "bullets": [
+        "Independently built a full-stack personal training app (FastAPI + React) integrating Strava and WHOOP APIs to generate adaptive weekly workout schedules",
+        "Built data pipelines that process heart-rate variability, sleep, recovery, and training load into a daily readiness check-in",
+        "Designed a two-stage prompting chain where the model analyzes training data like a coach before generating the plan, plus conversational plan editing"
+      ]
+    },
+    {
+      "id": "rag",
+      "name": "Multimodal RAG Chatbot for Anote AI",
+      "tech": [
+        "Python",
+        "Ollama",
+        "Llama 3.2",
+        "Whisper",
+        "FAISS",
+        "BM25",
+        "sentence-transformers",
+        "PyTorch"
+      ],
+      "link": "https://github.com/LucyManalang/Anote-2B-Deliverable",
+      "start": "Sep 2025",
+      "end": "Dec 2025",
+      "bullets": [
+        "Built the ingestion pipeline for a 4-person multimodal RAG system, processing text/PDF chunks, image captions and OCR, Whisper audio transcripts, and video keyframes",
+        "Implemented the query engine that returns cited answers from a local LLM (Ollama) over hybrid BM25 + dense-embedding retrieval",
+        "Wrote an evaluation pipeline that measures retrieval quality (Recall@K, MRR) and a computer-vision SDK for uploading, training, predicting, and evaluating object detection models"
+      ]
+    }
+  ],
+  "leadership": [
+    {
+      "org": "Macalester Women's Ultimate Frisbee",
+      "title": "Social Captain and Spirit Captain",
+      "start": "Sep 2026",
+      "end": "present",
+      "bullets": [
+        "Serve as social and spirit captain for a ~30-player team that placed 5th at nationals and won the national Spirit of the Game award"
+      ]
+    },
+    {
+      "org": "Filipinos Association At Macalester",
+      "title": "Event Coordinator",
+      "start": "Mar 2026",
+      "end": "present",
+      "bullets": [
+        "Plan and run cultural and community events for the Filipino student organization"
+      ]
+    }
+  ],
+  "skills": {
+    "Languages": [
+      "Java",
+      "Python",
+      "JavaScript",
+      "TypeScript",
+      "C",
+      "C#",
+      "Swift",
+      "SQL",
+      "HTML/CSS",
+      "Google Apps Script"
+    ],
+    "Frameworks & Libraries": [
+      "React",
+      "Next.js",
+      "Node.js",
+      "FastAPI",
+      "TailwindCSS",
+      "JUnit",
+      "PyTorch",
+      "pandas",
+      "NumPy",
+      "FAISS"
+    ],
+    "Developer Tools": [
+      "Git",
+      "GitHub",
+      "Gradle",
+      "Unity",
+      "Meta Quest 3",
+      "Figma",
+      "Bash",
+      "clasp",
+      "Ollama",
+      "Claude Code"
+    ]
+  }
+}

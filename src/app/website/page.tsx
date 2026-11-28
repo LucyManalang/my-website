@@ -23,9 +23,7 @@ const Page = () => {
           beautiful and responsive website that showcases my artistic skills.
         </p>
         <h2>See more projects:</h2>
-        <div className="carousel carousel-center w-full p-4 space-x-4 bg-base-200 rounded-[10px] drop-shadow-lg mt-2">
-          <Projects />
-        </div>
+        <Projects />
         <div className="pt-5 w-min text-text text-4xl">
           <Link
             className="hover:text-secondary"

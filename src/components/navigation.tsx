@@ -6,24 +6,19 @@ import React from 'react';
 import DarkMode from '../components/darkmode';
 
 export default function Navigation() {
+  // Plain links (no JavaScript scrolling), so they work on every page and even
+  // if the page's scripts fail. Smooth scrolling comes from CSS.
   const navItems = [
-    { name: 'About', tag: '#about-me', id: 1 },
-    { name: 'Experience', tag: '#resume', id: 2 },
-    { name: 'Projects', tag: '#projects', id: 3 },
-    { name: 'Contact', tag: '#contact', id: 4 },
+    { name: 'About', href: '/#about-me', id: 1 },
+    { name: 'Experience', href: '/#resume', id: 2 },
+    { name: 'Projects', href: '/#projects', id: 3 },
+    { name: 'Art', href: '/art', id: 4 },
+    { name: 'Contact', href: '/#contact', id: 5 },
   ];
 
   const navList = navItems.map((item) => (
     <li key={item.id}>
-      <Link
-        onClick={(evt) => {
-          evt.preventDefault();
-          document
-            .querySelector(item.tag)
-            ?.scrollIntoView({ behavior: 'smooth' });
-        }}
-        href={item.tag}
-      >
+      <Link href={item.href}>
         <p className="h-max flex align-middle justify-center">{item.name}</p>
       </Link>
     </li>
@@ -34,7 +29,7 @@ export default function Navigation() {
       <div className="flex flex-row flex-nowrap justify-between mx-3 my-1">
         <Link href="/">
           <h1 className="text-3xl flex justify-center items-center">
-            manalang.me
+            Lucy Manalang
           </h1>
         </Link>
         <div className="flex flex-row items-center ">

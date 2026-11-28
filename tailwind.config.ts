@@ -19,7 +19,7 @@ const config: Config = {
           'accent': '#54AE73',
           'neutral': '#e3e3e3',
           'base-100': '#1a1a1a',
-          'base-200': '151515',
+          'base-200': '#151515',
         },
         mylight: {
           'primary': '#676cc5',

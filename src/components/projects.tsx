@@ -1,79 +1,78 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import React from 'react';
 
-const projectList = [
+type Project = {
+  title: string;
+  image: string;
+  description: string;
+  link?: string; // only projects with a write-up page get a "See here!" button
+};
+
+const projectList: Project[] = [
   {
     title: 'Personal Trainer',
     image: '/res/Trainer.webp',
     link: '/personal-trainer',
     description:
-      'A personal trainer app for tracking workouts, routines, and progress.',
-    id: 1,
+      'A full-stack training app that turns Strava and WHOOP data into adaptive weekly workout plans.',
   },
   {
     title: 'Multimodal RAG Chatbot',
     image: '/res/Anote.jpg',
     link: '/anote-2b-deliverable',
-    description: 'A note-taking / annotation project – 2B deliverable.',
-    id: 2,
+    description:
+      'A local chatbot that answers questions from text, images, audio, and video, with cited sources.',
   },
   {
     title: 'Sudoku Solver',
     image: '/res/Sudoku.png',
-    link: '/sudoku',
     description:
-      'Visualize how different Sudoku solving algorithms step through the problem!',
-    id: 3,
+      'Brute-force, greedy, and exact-cover Sudoku solvers, with step-by-step visualizations.',
   },
   {
     title: 'Boggle!',
     image: '/res/Boggle.png',
-    link: '/boggle',
-    description: 'Play Boggle!',
-    id: 4,
+    description:
+      'A digital version of Boggle in Java, with a solver and seeded multiplayer.',
   },
   {
     title: 'Personal Portfolio Website',
     image: '/res/Website.png',
-    link: '/website',
-    description: 'My personal website!',
-    id: 5,
-  },
-  {
-    title: 'Better Docs',
-    image: '/res/BetterDocs.png',
-    link: 'https://github.com/LucyManalang/Better-Docs',
-    description: 'Declutter google docs with this simple arc boost!',
-    id: 6,
+    description: 'The site you are on right now, built with Next.js and Tailwind.',
   },
 ];
 
 export default function Projects() {
-  return projectList.map((project) => (
-    <>
-      <div
-        key={project.id}
-        className="carousel-item card card-compact w-80 bg-base-200 drop-shadow-md rounded-[10px]"
-      >
-        <figure className="w-80 h-60 overflow-hidden border-b-2 border-secondary">
-          <Image
-            src={project.image}
-            alt={project.title}
-            className="w-full h-full object-cover object-center"
-            width={320}
-            height={240}
-          />
-        </figure>
-        <div className="card-body">
-          <h2 className="card-title h-8">{project.title}</h2>
-          <p>{project.description}</p>
-          <div className="card-actions justify-end">
-            <Link href={project.link} className="btn btn-primary">
-              See here!
-            </Link>
+  return (
+    <div className="grid gap-6 mt-4 grid-cols-[repeat(auto-fill,minmax(18rem,1fr))]">
+      {projectList.map((project) => (
+        <div
+          key={project.title}
+          className="card card-compact bg-base-100 drop-shadow-md rounded-[10px] overflow-hidden"
+        >
+          <figure className="h-48 overflow-hidden border-b-2 border-secondary">
+            <Image
+              src={project.image}
+              alt={project.title}
+              className="w-full h-full object-cover object-center"
+              width={320}
+              height={240}
+            />
+          </figure>
+          <div className="card-body">
+            <h3 className="card-title">{project.title}</h3>
+            <p>{project.description}</p>
+            {project.link && (
+              <div className="card-actions justify-end">
+                <Link href={project.link} className="btn btn-primary">
+                  See here!
+                </Link>
+              </div>
+            )}
           </div>
         </div>
-      </div>
-    </>
-  ));
+      ))}
+    </div>
+  );
 }

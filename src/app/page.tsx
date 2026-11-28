@@ -1,12 +1,9 @@
 'use client';
 
 import { IoFileTrayFullOutline } from 'react-icons/io5';
-import { PiLinkedinLogo, PiGithubLogoLight } from 'react-icons/pi';
 import { MdFileDownload } from 'react-icons/md';
-import { CgArrowsExpandRight } from 'react-icons/cg';
-import { IoIosArrowBack } from 'react-icons/io';
 
-import React, { useState } from 'react';
+import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -14,54 +11,46 @@ import Projects from '../components/projects';
 import '../styles/globals.css';
 import Navigation from '../components/navigation';
 import Contacts from '../components/contacts';
+import resume from '../data/resume.json';
 
-const socials = [
-  {
-    logo: <PiLinkedinLogo />,
-    link: 'https://linkedin.com/in/lucy-manalang-5905582b4',
-    id: 1,
-  },
-  {
-    logo: <PiGithubLogoLight />,
-    link: 'https://github.com/LucyManalang',
-    id: 2,
-  },
-];
+const RESUME_PDF = '/res/Lucy-Manalang-Resume.pdf';
 
-const socialList = (
-  <ul className="inline-flex">
-    {socials.map((item) => (
-      <li key={item.id} className="text-text text-5xl hover:text-secondary">
-        <Link href={item.link} target="_blank">
-          {item.logo}
-        </Link>
-      </li>
+const dates = (start: string, end: string) =>
+  start ? `${start} – ${end === 'present' ? 'Present' : end}` : end;
+
+type Entry = {
+  org: string;
+  title: string;
+  location?: string;
+  start: string;
+  end: string;
+  bullets: string[];
+};
+
+const EntryList = ({ entries }: { entries: Entry[] }) => (
+  <ul className="list-disc pl-4">
+    {entries.map((e, i) => (
+      <React.Fragment key={e.org + e.title}>
+        <li className={i === 0 ? 'ml-1' : 'ml-1 mt-3'}>
+          <p>
+            <strong>{e.title}</strong>, {e.org}
+            {e.location ? ` (${e.location})` : ''}
+          </p>
+        </li>
+        <li className="ml-5">
+          <p>{dates(e.start, e.end)}</p>
+        </li>
+        {e.bullets.map((b) => (
+          <li key={b} className="ml-5">
+            <p>{b}</p>
+          </li>
+        ))}
+      </React.Fragment>
     ))}
   </ul>
 );
 
 const App = () => {
-  // TODO: Resume page
-  const [isModalOpen, setIsModalOpen] = useState(false);
-
-  const handleOpenModal = () => {
-    setIsModalOpen(true);
-  };
-
-  const handleCloseModal = () => {
-    setIsModalOpen(false);
-  };
-
-  const downloadResume = () => {
-    const pdfUrl = '/res/Lucy-Manalang-Resume.pdf';
-    const link = document.createElement('a');
-    link.href = pdfUrl;
-    link.download = 'Lucy-Manalang-Resume.pdf';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  };
-
   return (
     <>
       <main className="flex flex-col">
@@ -69,7 +58,7 @@ const App = () => {
           id="hero"
           className="px-48 pt-20 h-screen min-h-[708px] flex flex-wrap-reverse align-center"
         >
-          <div className="my-5 max-w-sm">
+          <div className="my-5 max-w-md">
             <h1>Hi, I{"'"}m Lucy!</h1>
             <div>
               <p>
@@ -79,318 +68,175 @@ const App = () => {
                   href="https://www.macalester.edu/"
                   target="_blank"
                 >
-                  <Image
-                    className="inline pb-[5px]"
-                    src="/res/MacalesterLogo.png"
-                    alt=""
-                    width={20}
-                    height={20}
-                  />
-                  Macalester College{' '}
+                  Macalester College
                 </Link>
-                and I am from Oakland, CA.
+                , graduating in May 2027. I{"'"}m from Oakland, CA and based in
+                St. Paul, MN.
               </p>
+              <p className="mt-3">
+                I build software that people actually use, from automation tools
+                for an event-planning company to a training app I use myself.
+              </p>
+              <p className="mt-3 text-accent">
+                Looking for full-time roles starting summer 2027.
+              </p>
+              <div className="flex flex-wrap gap-2 mt-4">
+                <a className="btn btn-primary text-lg" href="#resume">
+                  See my experience
+                </a>
+                <a className="btn text-lg bg-base-200" href="#contact">
+                  Get in touch
+                </a>
+              </div>
             </div>
           </div>
           <div>
             <Image
               className="max-w-72 rounded-[5px]"
               src="/res/Portrait.jpeg"
-              alt="Picture of me"
+              alt="Portrait of Lucy Manalang"
               width={288}
               height={288}
+              priority
             />
           </div>
         </div>
+
         <div id="about-me" className="section bg-base-200">
           <h1>About Me:</h1> <br />
           <h2>Quick Info:</h2>
           <p>
-            I am a junior at Macalester College and I am highly motivated and
-            enthusiastic about computer programming. I am currently working as
-            an Research Assistant and a head teacher{"'"}s assistant at
-            Macalester College. I am also a fellow at Cornell Tech{"'"}s Break
-            Through Tech AI Fellowship.
+            I{"'"}m a senior at Macalester College. Right now I{"'"}m an
+            automation consultant for Tied Together Marketing, where I build
+            tools that replace hours of manual spreadsheet work for their event
+            planners. I{"'"}m also the head teaching assistant for Data
+            Structures (my seventh semester as a TA) and I work at Macalester
+            {"'"}s Sustainability Office, mostly in the campus bike shop.
           </p>
-          <h2>My Skills as a Programmer:</h2>
+          <h2>How I Build:</h2>
           <p>
-            Through my experience as an artist, I try to apply an artistic eye
-            to make programs that are beautiful and follow good UI/UX practices.
-            Additionally, I focus on writing readable, expandable, and efficient
-            code and unit tests.
+            My background in art shapes how I program. I try to make software
+            that is beautiful and easy to use, and I care about writing code
+            that is readable, well tested, and easy to extend. I like the whole
+            process: figuring out what people actually need, building it from
+            scratch, and polishing it until it feels right.
           </p>
           <h2>Community:</h2>
           <p>
-            I am also very community oriented, as I was an RA for the 2024-2045
-            academic year where I fostered a community for incoming first-year
-            students. I also am co-leading Macalester{"'"}s Class of 2028
-            Discord Server and Instagram Page to allow incoming first-years to
-            meet each other before the school year begins.
+            I{"'"}m the social and spirit captain of Macalester{"'"}s women
+            {"'"}s ultimate frisbee team, which placed 5th at nationals and won
+            the Spirit award, and the event coordinator for the Filipinos
+            Association at Macalester. Before that, I was an RA for first-year
+            students and helped run the Class of 2028{"'"}s Discord server and
+            Instagram so incoming students could meet before arriving.
           </p>
-          {/* <h2>Work Experience:</h2>
-          <ul className="list-disc pl-4">
-            <li>
-              <p>
-                Chipotle{':'} January 2023 {'→ '}August 2023
-              </p>
-            </li>
-            <li>
-              <p>
-                Data Structures Preceptor{':'} January 2024 {'→ '}May 2024
-              </p>
-            </li>
-            <li>
-              <p>
-                Resident Assistant{':'} August 2024 {'→ '}May 2025
-              </p>
-            </li>
-            <li>
-              <p>
-                Research Assistant{':'} May 2025 {'→ '}August 2025
-              </p>
-            </li>
-            <li>
-              <p>
-                Data Structures Head Preceptor{':'} August 2024 {'→ '}Present
-              </p>
-            </li>
-            <li>
-              <p>
-                Student Fellow at Cornell Tech{':'} May 2025 {'→ '}Present
-              </p>
-            </li>
-          </ul> */}
           <h2>Fun Info:</h2>
           <p>
-            I enjoy biking {'('}mountain and road{')'}, and I play ultimate
-            frisbee on my college club team, the Macalester PurseSnatchers.
-            Additionally, I am a highly rated
+            I have a passion for ceramics, here is my{' '}
+            <Link href="/art" className="hover:text-secondary">
+              {' '}
+              ceramics portfolio{' '}
+            </Link>
+            . I also love biking (mountain and road), and I{"'"}m a highly rated
             <Link
               href="https://www.geoguessr.com/"
               className="hover:text-secondary"
               target="_blank"
             >
               {' '}
-              <Image
-                className="inline pb-[5px]"
-                src="/res/Geoguessr.png"
-                alt=""
-                width={20}
-                height={20}
-              />
               Geoguessr
             </Link>{' '}
             player.
           </p>
         </div>
+
         <div id="resume" className="section">
-          <h1>Resume:</h1> <br />
+          <h1>Experience:</h1> <br />
           <p>
-            Here is an overview of my resume. View or download the full resume
+            Here is an overview of my experience. View or download my resume
             below for more details.
           </p>
           <h2>Education:</h2>
           <ul className="list-disc pl-4">
-            <li className="ml-1">
-              <p>
-                <strong>Macalester College</strong>, St. Paul, MN
-              </p>
-            </li>
-            <li className="ml-5">
-              <p>B.A. in Computer Science, Minor in Studio Art</p>
-            </li>
-            <li className="ml-5">
-              <p>Expected Graduation: May 2027 | GPA: 3.84</p>
-            </li>
-            <li className="ml-5">
-              <p>
-                Lealtad Merit Scholar | Dean’s List (Fall 2023, Fall 2024,
-                Spring 2025)
-              </p>
-            </li>
-            <li className="ml-1 mt-2">
-              <p>
-                <strong>Cornell University</strong> (Online)
-              </p>
-            </li>
-            <li className="ml-5">
-              <p>
-                Certificate in Machine Learning Foundations (May 2025 – August
-                2025)
-              </p>
-            </li>
+            {resume.education.map((e, i) => (
+              <React.Fragment key={e.school}>
+                <li className={i === 0 ? 'ml-1' : 'ml-1 mt-2'}>
+                  <p>
+                    <strong>{e.school}</strong>
+                    {e.location ? `, ${e.location}` : ''}
+                  </p>
+                </li>
+                <li className="ml-5">
+                  <p>{e.degree}</p>
+                </li>
+                <li className="ml-5">
+                  <p>
+                    {e.gpa
+                      ? `Expected Graduation: ${e.end} | GPA: ${e.gpa}`
+                      : dates(e.start, e.end)}
+                  </p>
+                </li>
+                {e.honors.length > 0 && (
+                  <li className="ml-5">
+                    <p>{e.honors.join(' | ')}</p>
+                  </li>
+                )}
+              </React.Fragment>
+            ))}
           </ul>
-          <h2>Experience:</h2>
-          <ul className="list-disc pl-4">
-            <li className="ml-1">
-              <p>
-                <strong>AI/ML Fellow</strong>, Break Through Tech – Anote AI
-                (Remote)
-              </p>
-            </li>
-            <li className="ml-5">
-              <p>May 2025 – Present</p>
-            </li>
-            <li className="ml-5">
-              <p>
-                Selected from 2000+ applicants for Cornell Tech’s AI program.
-                Collaborating with 8 fellows and a startup team to optimize
-                financial AI models.
-              </p>
-            </li>
-
-            <li className="ml-1 mt-3">
-              <p>
-                <strong>Head Teaching Assistant – Data Structures</strong>,
-                Macalester College
-              </p>
-            </li>
-            <li className="ml-5">
-              <p>January 2024 – Present</p>
-            </li>
-            <li className="ml-5">
-              <p>
-                Manage and train 4 TAs, hold weekly office hours, and review
-                student projects via GitHub Pull Requests.
-              </p>
-            </li>
-
-            <li className="ml-1 mt-3">
-              <p>
-                <strong>Research Assistant</strong>, Macalester College &
-                University of Minnesota
-              </p>
-            </li>
-            <li className="ml-5">
-              <p>May 2025 – August 2025</p>
-            </li>
-            <li className="ml-5">
-              <p>
-                Developed features for an Extended Reality (XR) Drawing App,
-                implementing observation-based 2D–3D interaction tools.
-              </p>
-            </li>
-
-            <li className="ml-1 mt-3">
-              <p>
-                <strong>Resident Assistant</strong>, Macalester College
-              </p>
-            </li>
-            <li className="ml-5">
-              <p>August 2024 – May 2025</p>
-            </li>
-            <li className="ml-5">
-              <p>
-                Mentored 40+ first-year students and advocated for dorm privacy
-                improvements through successful policy implementation.
-              </p>
-            </li>
-          </ul>
+          <h2>Work Experience:</h2>
+          <EntryList entries={resume.experience} />
           <h2>Projects:</h2>
-          <ul className="list-disc pl-4">
-            <li className="ml-1">
-              <p>
-                <strong>AI-Powered Personal Trainer</strong> | Python, OpenAI
-                API
-              </p>
-            </li>
-            <li className="ml-5">
-              <p>Jan 2026 – Feb 2026</p>
-            </li>
-            <li className="ml-5">
-              <p>
-                Built adaptive training plans using fitness tracker API data
-                (HRV, sleep, recovery, training load) and LLM-powered
-                performance analysis.
-              </p>
-            </li>
-
-            <li className="ml-1 mt-3">
-              <p>
-                <strong>Multimodal RAG Chatbot for Anote AI</strong> | Python,
-                Ollama
-              </p>
-            </li>
-            <li className="ml-5">
-              <p>Sept 2025 – Dec 2025</p>
-            </li>
-            <li className="ml-5">
-              <p>
-                Built a multimodal RAG system using hybrid retrieval (BM25 +
-                embeddings) with modular architecture and cited responses.
-              </p>
-            </li>
-          </ul>
+          <EntryList
+            entries={resume.projects.map((p) => ({
+              org: p.tech.slice(0, 4).join(', '),
+              title: p.name,
+              start: p.start,
+              end: p.end,
+              bullets: p.bullets,
+            }))}
+          />
+          <h2>Leadership:</h2>
+          <EntryList entries={resume.leadership} />
           <h2>Technical Skills:</h2>
           <ul className="list-disc pl-4">
-            <li className="ml-1">
-              <p>
-                <strong>Languages:</strong> Java, Python, C, Swift, C#,
-                JavaScript, HTML/CSS, SQL
-              </p>
-            </li>
-            <li className="ml-1">
-              <p>
-                <strong>Frameworks & Libraries:</strong> React, Node.js,
-                PyTorch, pandas, NumPy, JUnit, TailwindCSS
-              </p>
-            </li>
-            <li className="ml-1">
-              <p>
-                <strong>Developer Tools:</strong> Git, Unity, Figma, Bash
-              </p>
-            </li>
+            {Object.entries(resume.skills).map(([label, items]) => (
+              <li key={label} className="ml-1">
+                <p>
+                  <strong>{label}:</strong> {items.join(', ')}
+                </p>
+              </li>
+            ))}
           </ul>
-          <button
-            className="btn w-fit text-xl my-2 bg-base-200"
-            onClick={handleOpenModal}
-          >
-            <IoFileTrayFullOutline /> View or download full resume
-          </button>
-          {isModalOpen && (
-            <dialog className="modal" open>
-              <div className="modal-box max-w-full h-screen bg-base-200 pt-5">
-                <div className="flex justify-between items-center pb-2">
-                  <h3 className="flex items-center gap-2 font-bold text-lg">
-                    <button onClick={handleCloseModal}>
-                      <IoIosArrowBack />
-                    </button>
-                    Lucy-Manalang-Resume
-                  </h3>
-                  <div className="inline-flex gap-2">
-                    <button className="text-lg" onClick={downloadResume}>
-                      <MdFileDownload />
-                    </button>
-                    <Link href="/resume" target="_blank">
-                      <CgArrowsExpandRight />
-                    </Link>
-                  </div>
-                </div>
-                <iframe
-                  src="/res/Lucy Manalang Resume.pdf#toolbar=0"
-                  width="100%"
-                  height="95%"
-                  className="rounded-md"
-                ></iframe>
-              </div>
-              <form method="dialog" className="modal-backdrop">
-                <button onClick={handleCloseModal}>close</button>
-              </form>
-            </dialog>
-          )}
-        </div>
-        <div id="projects" className="section bg-base-200">
-          <h1>Projects:</h1> <br />
-          <p>Swipe left to see my projects!</p>
-          <div className="carousel carousel-center w-full p-4 space-x-4 bg-base-100 rounded-[10px] drop-shadow-lg mt-2">
-            <Projects />
+          <div className="flex flex-wrap gap-2 my-4">
+            <a
+              className="btn text-xl bg-base-200"
+              href={RESUME_PDF}
+              target="_blank"
+              rel="noopener"
+            >
+              <IoFileTrayFullOutline /> View my resume
+            </a>
+            <a
+              className="btn text-xl bg-base-200"
+              href={RESUME_PDF}
+              download="Lucy-Manalang-Resume.pdf"
+            >
+              <MdFileDownload /> Download
+            </a>
           </div>
         </div>
+
+        <div id="projects" className="section bg-base-200">
+          <h1>Projects:</h1> <br />
+          <Projects />
+        </div>
+
         <div id="contact" className="relative section">
           <h1>Contact Me:</h1>
           <p>
-            Feel free to connect with me on LinkedIn, look at my GitHub, or
-            contact me via email:{' '}
+            I{"'"}m looking for full-time roles starting in summer 2027. Feel
+            free to connect with me on LinkedIn, look at my GitHub, or email me!
           </p>
           <div className="p-2">
             <Contacts />
